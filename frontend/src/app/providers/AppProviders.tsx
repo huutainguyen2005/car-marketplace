@@ -1,3 +1,4 @@
+
 import { ClerkProvider, useAuth } from '@clerk/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, type ReactNode } from 'react'
@@ -23,6 +24,7 @@ function AuthTokenSync() {
     } else {
       registerAuthTokenGetter(null)
     }
+
     return () => registerAuthTokenGetter(null)
   }, [getToken, isSignedIn])
 
@@ -35,14 +37,23 @@ export function AppProviders({ children }: { children: ReactNode }) {
   if (!clerkPublishableKey) {
     return (
       <ClerkEnabledContext.Provider value={false}>
-        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        <QueryClientProvider client={queryClient}>
+          {children}
+        </QueryClientProvider>
       </ClerkEnabledContext.Provider>
     )
   }
 
   return (
     <ClerkEnabledContext.Provider value={true}>
-      <ClerkProvider publishableKey={clerkPublishableKey}>
+      <ClerkProvider
+        publishableKey={clerkPublishableKey}
+        appearance={{
+          options: {
+            unsafe_disableDevelopmentModeWarnings: true,
+          },
+        }}
+      >
         <QueryClientProvider client={queryClient}>
           <AuthTokenSync />
           {children}
