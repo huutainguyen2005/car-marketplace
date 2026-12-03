@@ -5,6 +5,8 @@ spring:
       hibernate:
         format_sql: true
   flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
     locations: classpath:db/migration,classpath:db/seed/dev
 
 logging:
