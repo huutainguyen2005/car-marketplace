@@ -9,8 +9,8 @@ CREATE TABLE users (
     bio TEXT,
     role VARCHAR(20) NOT NULL DEFAULT 'USER',
     status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_users_role CHECK (role IN ('USER', 'ADMIN')),
     CONSTRAINT chk_users_status CHECK (status IN ('ACTIVE', 'SUSPENDED', 'DELETED'))
 );
@@ -20,7 +20,7 @@ CREATE TABLE car_brands (
     name VARCHAR(100) NOT NULL UNIQUE,
     slug VARCHAR(100) NOT NULL UNIQUE,
     logo_url TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE car_models (
@@ -28,7 +28,7 @@ CREATE TABLE car_models (
     brand_id UUID NOT NULL REFERENCES car_brands(id) ON DELETE CASCADE,
     name VARCHAR(100) NOT NULL,
     slug VARCHAR(100) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_car_models_brand_slug UNIQUE (brand_id, slug)
 );
 
@@ -55,9 +55,9 @@ CREATE TABLE vehicle_listings (
     status VARCHAR(20) NOT NULL DEFAULT 'DRAFT',
     rejection_reason TEXT,
     view_count BIGINT NOT NULL DEFAULT 0,
-    published_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    published_at TIMESTAMP WITH TIME ZONE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_listings_price CHECK (price > 0),
     CONSTRAINT chk_listings_mileage CHECK (mileage >= 0),
     CONSTRAINT chk_listings_year CHECK (manufacturing_year BETWEEN 1950 AND 2100),
@@ -74,14 +74,14 @@ CREATE TABLE listing_images (
     storage_public_id VARCHAR(255) NOT NULL,
     image_url TEXT NOT NULL,
     position INT NOT NULL DEFAULT 0,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE favorites (
     id UUID PRIMARY KEY,
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     listing_id UUID NOT NULL REFERENCES vehicle_listings(id) ON DELETE CASCADE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT uq_favorites_user_listing UNIQUE (user_id, listing_id)
 );
 
@@ -93,8 +93,8 @@ CREATE TABLE inquiries (
     message TEXT NOT NULL,
     contact_phone VARCHAR(50),
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_inquiries_status CHECK (status IN ('PENDING', 'RESPONDED', 'CLOSED'))
 );
 
@@ -102,8 +102,8 @@ CREATE TABLE clerk_webhook_events (
     id UUID PRIMARY KEY,
     clerk_event_id VARCHAR(255) NOT NULL UNIQUE,
     event_type VARCHAR(100) NOT NULL,
-    processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    processed_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
 );
 
 CREATE INDEX idx_users_status ON users(status);

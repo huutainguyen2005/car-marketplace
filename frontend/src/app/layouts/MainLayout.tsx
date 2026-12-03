@@ -1,5 +1,5 @@
-import { Show, UserButton } from '@clerk/react'
-import { Car, Heart, PlusCircle, Search } from 'lucide-react'
+import { ClerkLoaded, ClerkLoading, Show, SignOutButton, UserButton } from '@clerk/react'
+import { Car, Heart, LogOut, PlusCircle, Search, Settings } from 'lucide-react'
 import { Link, Outlet } from 'react-router-dom'
 import { useClerkEnabled } from '@/app/providers/clerk-context'
 import { Button } from '@/components/ui/button'
@@ -17,39 +17,53 @@ function AuthNavControls() {
 
   return (
     <>
-      <Show when="signed-out">
-        <div className="flex items-center gap-2">
-          <Link to="/sign-in">
-            <Button variant="ghost" size="sm">
-              Sign in
-            </Button>
-          </Link>
-          <Link to="/sign-up">
-            <Button variant="default" size="sm">
-              Get started
-            </Button>
-          </Link>
-        </div>
-      </Show>
-      <Show when="signed-in">
-        <div className="flex items-center gap-3">
-          <Link to="/favorites" className="text-slate-600 hover:text-slate-900" aria-label="Favorites">
-            <Heart className="h-5 w-5" />
-          </Link>
-          <Link to="/listings/new">
-            <Button variant="primary" size="sm">
-              <PlusCircle className="h-4 w-4" />
-              Sell a Car
-            </Button>
-          </Link>
-          <Link to="/dashboard">
-            <Button variant="outline" size="sm">
-              Dashboard
-            </Button>
-          </Link>
-          <UserButton />
-        </div>
-      </Show>
+      <ClerkLoading>
+        <span className="text-xs text-slate-500">Loading session...</span>
+      </ClerkLoading>
+      <ClerkLoaded>
+        <Show when="signed-out">
+          <div className="flex items-center gap-2">
+            <Link to="/sign-in">
+              <Button variant="ghost" size="sm">
+                Sign in
+              </Button>
+            </Link>
+            <Link to="/sign-up">
+              <Button variant="default" size="sm">
+                Get started
+              </Button>
+            </Link>
+          </div>
+        </Show>
+        <Show when="signed-in">
+          <div className="flex items-center gap-3">
+            <Link to="/favorites" className="text-slate-600 hover:text-slate-900" aria-label="Favorites">
+              <Heart className="h-5 w-5" />
+            </Link>
+            <Link to="/profile" className="text-slate-600 hover:text-slate-900" aria-label="Profile Settings">
+              <Settings className="h-5 w-5" />
+            </Link>
+            <Link to="/listings/new">
+              <Button variant="primary" size="sm">
+                <PlusCircle className="h-4 w-4" />
+                Sell a Car
+              </Button>
+            </Link>
+            <Link to="/dashboard">
+              <Button variant="outline" size="sm">
+                Dashboard
+              </Button>
+            </Link>
+            <SignOutButton>
+              <Button variant="ghost" size="sm" aria-label="Sign out">
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">Sign out</span>
+              </Button>
+            </SignOutButton>
+            <UserButton />
+          </div>
+        </Show>
+      </ClerkLoaded>
     </>
   )
 }
